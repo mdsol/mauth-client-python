@@ -53,40 +53,28 @@ class TestMAuthASGIMiddlewareInitialization(unittest.TestCase):
         with self.assertRaises(TypeError) as exc:
             self.app.add_middleware(MAuthASGIMiddleware)
             self.app.build_middleware_stack()
-        self.assertEqual(
-            str(exc.exception),
-            "MAuthASGIMiddleware requires APP_UUID and PRIVATE_KEY"
-        )
+        self.assertEqual(str(exc.exception), "MAuthASGIMiddleware requires APP_UUID and PRIVATE_KEY")
 
     def test_app_configuration_missing_key(self):
         Config.PRIVATE_KEY = None
         with self.assertRaises(TypeError) as exc:
             self.app.add_middleware(MAuthASGIMiddleware)
             self.app.build_middleware_stack()
-        self.assertEqual(
-            str(exc.exception),
-            "MAuthASGIMiddleware requires APP_UUID and PRIVATE_KEY"
-        )
+        self.assertEqual(str(exc.exception), "MAuthASGIMiddleware requires APP_UUID and PRIVATE_KEY")
 
     def test_app_configuration_missing_url(self):
         Config.MAUTH_URL = None
         with self.assertRaises(TypeError) as exc:
             self.app.add_middleware(MAuthASGIMiddleware)
             self.app.build_middleware_stack()
-        self.assertEqual(
-            str(exc.exception),
-            "MAuthASGIMiddleware requires MAUTH_URL and MAUTH_API_VERSION"
-        )
+        self.assertEqual(str(exc.exception), "MAuthASGIMiddleware requires MAUTH_URL and MAUTH_API_VERSION")
 
     def test_app_configuration_missing_version(self):
         Config.MAUTH_API_VERSION = None
         with self.assertRaises(TypeError) as exc:
             self.app.add_middleware(MAuthASGIMiddleware)
             self.app.build_middleware_stack()
-        self.assertEqual(
-            str(exc.exception),
-            "MAuthASGIMiddleware requires MAUTH_URL and MAUTH_API_VERSION"
-        )
+        self.assertEqual(str(exc.exception), "MAuthASGIMiddleware requires MAUTH_URL and MAUTH_API_VERSION")
 
 
 class TestMAuthASGIMiddlewareFunctionality(unittest.TestCase):
@@ -114,15 +102,20 @@ class TestMAuthASGIMiddlewareFunctionality(unittest.TestCase):
         response = self.client.get("/")
 
         self.assertEqual(response.status_code, 401)
-        self.assertEqual(response.json(), {
-            "errors": {
-                "mauth": [(
-                    "Authentication Failed. No mAuth signature present; "
-                    "X-MWS-Authentication header is blank, "
-                    "MCC-Authentication header is blank."
-                )]
-            }
-        })
+        self.assertEqual(
+            response.json(),
+            {
+                "errors": {
+                    "mauth": [
+                        (
+                            "Authentication Failed. No mAuth signature present; "
+                            "X-MWS-Authentication header is blank, "
+                            "MCC-Authentication header is blank."
+                        )
+                    ]
+                }
+            },
+        )
 
     def test_ok_when_calling_open_route(self):
         response = self.client.get("/app_status")
@@ -143,9 +136,7 @@ class TestMAuthASGIMiddlewareFunctionality(unittest.TestCase):
     def test_adds_values_to_context_v1(self, is_authentic_mock):
         is_authentic_mock.return_value = (True, 200, "")
 
-        headers_v1 = {
-            X_MWS_AUTH: f"{MWS_TOKEN} {self.app_uuid}:blah"
-        }
+        headers_v1 = {X_MWS_AUTH: f"{MWS_TOKEN} {self.app_uuid}:blah"}
 
         @self.app.get("/v1_test")
         def root(request: Request):
@@ -160,9 +151,7 @@ class TestMAuthASGIMiddlewareFunctionality(unittest.TestCase):
     def test_adds_values_to_context_v2(self, is_authentic_mock):
         is_authentic_mock.return_value = (True, 200, "")
 
-        headers_v2 = {
-            MCC_AUTH: f"{MWSV2_TOKEN} {self.app_uuid}:blah{AUTH_HEADER_DELIMITER}"
-        }
+        headers_v2 = {MCC_AUTH: f"{MWSV2_TOKEN} {self.app_uuid}:blah{AUTH_HEADER_DELIMITER}"}
 
         @self.app.get("/v2_test")
         def root(request: Request):
@@ -275,13 +264,7 @@ class TestMAuthASGIMiddlewareInLongLivedConnections(unittest.IsolatedAsyncioTest
             return {"type": "http.disconnect"}
 
         send_mock = AsyncMock()
-        scope = {
-            "type": "http",
-            "method": "POST",
-            "path": "/test",
-            "query_string": b"",
-            "headers": []
-        }
+        scope = {"type": "http", "method": "POST", "path": "/test", "query_string": b"", "headers": []}
 
         await middleware(scope, mock_receive, send_mock)
 

@@ -1,11 +1,11 @@
-[tool.poetry]
+[project]
 name = "mauth-client"
-version = "1.10.1"
+version = "1.10.2"
 description = "MAuth Client for Python"
-repository = "https://github.com/mdsol/mauth-client-python"
-authors = ["Medidata Solutions <support@mdsol.com>"]
+authors = [{ name = "Medidata Solutions", email = "support@mdsol.com" }]
 license = "MIT"
 readme = "README.md"
+requires-python = ">=3.11,<4.0"
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Web Environment",
@@ -13,41 +13,57 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Internet :: WWW/HTTP",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 
-[tool.poetry.dependencies]
-python = "^3.10"
-requests = "^2.31.0"
-cachetools = "^7.0.0"
-rsa = "^4.9"
-pyasn1 = ">=0.1.3"
-asgiref = "^3.8.1"
-charset-normalizer = "^3.3.2"
+dependencies = [
+    "requests>=2.31.0,<3.0.0",
+    "cachetools>=8.0.5,<9.0.0",
+    "rsa>=4.9,<5.0.0",
+    "pyasn1>=0.1.3",
+    "asgiref>=3.8.1,<4.0.0",
+    "charset-normalizer>=3.3.2,<4.0.0",
+]
 
-[tool.poetry.group.dev.dependencies]
-boto3 = "^1.34.106"
-flask = "^3.1.3"
-python-dateutil = "^2.9.0.post0"
-requests-mock = "^1.12.1"
-pytest = "^9.1.1"
-pytest-cov = "^7.1.0"
-pytest-freezer = "^0.4"
-pytest-randomly = "^4.1.0"
-pytest-subtests = "^0.15.0"
-flake8 = "^7.3.0"
-fastapi = { version = "^0.141.1", markers = "platform_python_implementation != 'PyPy'" }
-httpx = "^0.28.1"
+[project.urls]
+Repository = "https://github.com/mdsol/mauth-client-python"
 
-[tool.black]
+[dependency-groups]
+dev = [
+    "flask>=3.1.3,<4.0.0",
+    "python-dateutil>=4.0.0,<5.0.0",
+    "requests-mock>=1.12.1,<2.0.0",
+    "pytest>=9.1.1,<10.0.0",
+    "pytest-cov>=7.1.0,<8.0.0",
+    "pytest-freezer>=0.4,<0.5",
+    "pytest-randomly>=5.1.0,<6.0.0",
+    "pytest-subtests>=0.15.0,<0.16.0",
+    "ruff>=0.17.7,<0.18.0",
+    "fastapi>=0.167.0,<0.168.0; platform_python_implementation != 'PyPy'",
+    "httpx>=0.29.0,<0.30.0",
+    "httpx2>=2.12.0,<3.0.0",
+]
+
+[tool.ruff]
 line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E203"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
 
 [build-system]
-requires = ["poetry>=0.12"]
-build-backend = "poetry.masonry.api"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mauth_client"]

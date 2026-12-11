@@ -30,7 +30,7 @@ class AbstractAuthenticator(ABC):
             return False, 401, str(exc)
         except InauthenticError as exc:
             self.logger.error(
-                "mAuth signature authentication failed for %s. " "Exception: %s", self.signable.name, str(exc)
+                "mAuth signature authentication failed for %s. Exception: %s", self.signable.name, str(exc)
             )
             return False, 401, str(exc)
         except UnableToAuthenticateError as exc:
@@ -82,7 +82,7 @@ class AbstractAuthenticator(ABC):
 
         else:
             sub_str = "" if Config.V2_ONLY_AUTHENTICATE else "X-MWS-Authentication header is blank, "
-            msg = "Authentication Failed. No mAuth signature present; " "{}MCC-Authentication header is blank.".format(
+            msg = "Authentication Failed. No mAuth signature present; {}MCC-Authentication header is blank.".format(
                 sub_str
             )
             raise MAuthNotPresent(msg)

@@ -93,7 +93,7 @@ class Signable(ABC):
 
         # Normalize `.` and `..` in path
         #   i.e. /./example => /example ; /example/.. => /
-        resolved = re.sub("//+" , "/", posixpath.normpath(path))
+        resolved = re.sub("//+", "/", posixpath.normpath(path))
         # Normalize percent encoding to uppercase i.e. %cf%80 => %CF%80
         normalized = re.sub(r"(%[a-f0-9]{2})", lambda match: match.group(1).upper(), resolved)
         # Preserve trailing slash

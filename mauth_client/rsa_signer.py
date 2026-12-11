@@ -105,7 +105,7 @@ class RSASigner:
 
         if msglength > max_msglength:  # pragma: no cover
             raise OverflowError(
-                "%i bytes needed for message, but there is only" " space for %i" % (msglength, max_msglength)
+                "%i bytes needed for message, but there is only space for %i" % (msglength, max_msglength)
             )
 
         padding_length = target_length - msglength - 3

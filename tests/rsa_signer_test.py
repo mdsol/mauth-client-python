@@ -13,7 +13,7 @@ LOAD_ERROR_MESSAGE = "Unable to load private key as PKCS#1 or PKCS#8 PEM"
 # like when the body has been corrupted, e.g. by escaped "\n" sequences being left in the body
 # or by a still-encrypted (KMS ciphertext) value being wrapped in PEM markers.
 GARBAGE_BODY = base64.b64encode(b"this is not DER at all" * 20).decode("ascii")
-GARBAGE_BODY = "\n".join(GARBAGE_BODY[i:i + 64] for i in range(0, len(GARBAGE_BODY), 64))
+GARBAGE_BODY = "\n".join(GARBAGE_BODY[i : i + 64] for i in range(0, len(GARBAGE_BODY), 64))
 
 PKCS1_WITH_GARBAGE_BODY = f"-----BEGIN RSA PRIVATE KEY-----\n{GARBAGE_BODY}\n-----END RSA PRIVATE KEY-----"
 PKCS8_WITH_GARBAGE_BODY = f"-----BEGIN PRIVATE KEY-----\n{GARBAGE_BODY}\n-----END PRIVATE KEY-----"
