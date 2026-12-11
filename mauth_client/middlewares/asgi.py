@@ -30,9 +30,7 @@ class MAuthASGIMiddleware:
         self.app = app
         self.exempt = exempt.copy() if exempt else set()
 
-    async def __call__(
-        self, scope: Scope, receive: ASGIReceiveCallable, send: ASGISendCallable
-    ) -> None:
+    async def __call__(self, scope: Scope, receive: ASGIReceiveCallable, send: ASGISendCallable) -> None:
         if scope["type"] != "http":
             return await self.app(scope, receive, send)
 
@@ -74,9 +72,7 @@ class MAuthASGIMiddleware:
         if not all([Config.MAUTH_URL, Config.MAUTH_API_VERSION]):
             raise TypeError("MAuthASGIMiddleware requires MAUTH_URL and MAUTH_API_VERSION")
 
-    async def _get_body(
-        self, receive: ASGIReceiveCallable
-    ) -> Tuple[List[ASGIReceiveEvent], bytes]:
+    async def _get_body(self, receive: ASGIReceiveCallable) -> Tuple[List[ASGIReceiveEvent], bytes]:
         body = b""
         more_body = True
         events = []
@@ -89,19 +85,24 @@ class MAuthASGIMiddleware:
         return (events, body)
 
     async def _send_response(self, send: ASGISendCallable, status: int, msg: str) -> None:
-        await send({
-            "type": "http.response.start",
-            "status": status,
-            "headers": [(b"content-type", b"application/json")],
-        })
+        await send(
+            {
+                "type": "http.response.start",
+                "status": status,
+                "headers": [(b"content-type", b"application/json")],
+            }
+        )
         body = {"errors": {"mauth": [msg]}}
-        await send({
-            "type": "http.response.body",
-            "body": json.dumps(body).encode("utf-8"),
-        })
+        await send(
+            {
+                "type": "http.response.body",
+                "body": json.dumps(body).encode("utf-8"),
+            }
+        )
 
-    def _fake_receive(self, events: List[ASGIReceiveEvent],
-                      original_receive: ASGIReceiveCallable) -> ASGIReceiveCallable:
+    def _fake_receive(
+        self, events: List[ASGIReceiveEvent], original_receive: ASGIReceiveCallable
+    ) -> ASGIReceiveCallable:
         """
         Create a fake receive function that replays cached body events.
 
@@ -122,4 +123,5 @@ class MAuthASGIMiddleware:
                 # After body events are consumed, delegate to original receive
                 # This allows proper handling of disconnects for SSE connections
                 return await original_receive()
+
         return _receive
