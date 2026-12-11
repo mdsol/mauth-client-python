@@ -30,7 +30,8 @@ def get_version():
     """
     import re
 
-    init = open("../mauth_client/__init__.py").read()
+    with open("../mauth_client/__init__.py", encoding="utf-8") as f:
+        init = f.read()
     release = re.search("__version__ = '([^']+)'", init).group(1)
     return release, ".".join(release.split(".")[0:1])
 
