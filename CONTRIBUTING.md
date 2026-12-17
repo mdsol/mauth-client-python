@@ -2,27 +2,7 @@
 
 GitHub Actions runs the automated checks for pull requests and publishes releases to PyPI.
 
-For local development, install the dependencies with Poetry and run the unit tests with pytest. The test suite runs against all supported Python versions in CI.
-
-## Installation
-
-To setup your environment:
-1. Install Python
-1. Install Pyenv
-  ```bash
-  brew update
-  brew install pyenv
-  ```
-1. Install your favorite Python version (>= 3.10 please!)
-  ```bash
-  pyenv install <YOUR_FAVORITE_VERSION>
-  ```
-1. Install Poetry, see: https://python-poetry.org/docs/#installation
-1. Install Dependencies
-  ```bash
-  poetry install -v
-  ```
-
+For local development, use mise to install the configured tools and run the project's sync, lint, and test tasks. The test suite runs against all supported Python versions in CI.
 
 ## Cloning the Repo
 
@@ -39,9 +19,17 @@ git submodule update --init
 
 to init the submodule.
 
+## Installation
+
+1. Install mise, see: https://mise.jdx.dev/getting-started.html
+1. From the repository root, install the configured tools and dependencies:
+   ```bash
+   mise install
+   mise run sync
+   ```
 
 ## Unit Tests
 
-1. Make any changes, update the tests and then run tests with `poetry run pytest`.
-1. Coverage report can be viewed using `open htmlcov/index.html`.
-1. To run a specific test file, use `poetry run pytest <SOME_FILE>`.
+1. Make any changes, update the tests and then run tests with `mise run test`.
+1. To run tests with coverage, use `mise run test -- --cov --cov-report=html`. Open the report with `open htmlcov/index.html`.
+1. To run a specific test file, use `mise run test -- <SOME_FILE>`.

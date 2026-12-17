@@ -13,9 +13,7 @@ class RequestSignableTest(unittest.TestCase):
         self.request_signable = RequestSignable(**REQUEST_ATTRIBUTES)
 
     def test_string_to_sign_v1(self):
-        expected = (
-            "GET" + "\n" "/studies/123/users" + "\n" "\n" "5ff4257e-9c16-11e0-b048-0026bbfffe5e" + "\n" "1309891855"
-        )
+        expected = "GET" + "\n/studies/123/users" + "\n\n5ff4257e-9c16-11e0-b048-0026bbfffe5e" + "\n1309891855"
 
         epoch = 1309891855
         tested = self.request_signable.string_to_sign_v1({"app_uuid": APP_UUID, "time": epoch}).decode("utf-8")

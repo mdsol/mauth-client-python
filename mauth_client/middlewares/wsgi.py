@@ -121,12 +121,8 @@ class MAuthWSGIMiddleware:
             if (scheme == "https" and port != 443) or (scheme != "https" and port != 80):
                 url_parts.append(f":{port}")
 
-        url_parts.append(
-            quote(environ.get("SCRIPT_NAME", ""), safe=self.SAFE_CHARS)
-        )
-        url_parts.append(
-            quote(environ.get("PATH_INFO", ""), safe=self.SAFE_CHARS)
-        )
+        url_parts.append(quote(environ.get("SCRIPT_NAME", ""), safe=self.SAFE_CHARS))
+        url_parts.append(quote(environ.get("PATH_INFO", ""), safe=self.SAFE_CHARS))
 
         qs = environ.get("QUERY_STRING")
         if qs:

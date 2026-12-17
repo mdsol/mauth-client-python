@@ -184,6 +184,7 @@ from mauth_client.middlewares import MAuthASGIMiddleware
 app = FastAPI()
 app.add_middleware(MAuthASGIMiddleware, exempt={"/app_status"})
 
+
 @app.get("/")
 async def root(request: Request):
     return {
@@ -191,6 +192,7 @@ async def root(request: Request):
         "app_uuid": request.scope[ENV_APP_UUID],
         "protocol_version": request.scope[ENV_PROTOCOL_VERSION],
     }
+
 
 @app.get("/app_status")
 async def app_status():

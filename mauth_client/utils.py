@@ -3,10 +3,10 @@ import charset_normalizer
 import re
 from hashlib import sha512
 
-HEADER = '-----BEGIN RSA PRIVATE KEY-----'
-FOOTER = '-----END RSA PRIVATE KEY-----'
-PKCS8_HEADER = '-----BEGIN PRIVATE KEY-----'
-PKCS8_FOOTER = '-----END PRIVATE KEY-----'
+HEADER = "-----BEGIN RSA PRIVATE KEY-----"
+FOOTER = "-----END RSA PRIVATE KEY-----"
+PKCS8_HEADER = "-----BEGIN PRIVATE KEY-----"
+PKCS8_FOOTER = "-----END PRIVATE KEY-----"
 SUPPORTED_PRIVATE_KEY_FORMATS = (
     (HEADER, FOOTER),
     (PKCS8_HEADER, PKCS8_FOOTER),
@@ -80,9 +80,9 @@ def to_rsa_format(key: str) -> str:
 
     # Replace whitespace with newlines or chunk into 64-char lines
     if " " in body or "\t" in body:
-        body = re.sub(r'\s+', '\n', body)
+        body = re.sub(r"\s+", "\n", body)
     else:
         # PEM-encoded keys are typically split into lines of 64 characters as per RFC 7468 (section 2)
-        body = '\n'.join(body[i:i + 64] for i in range(0, len(body), 64))
+        body = "\n".join(body[i : i + 64] for i in range(0, len(body), 64))
 
     return f"{header}\n{body}\n{footer}"

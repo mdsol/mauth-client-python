@@ -115,7 +115,7 @@ class TestAuthenticator(unittest.TestCase):
         self.mock_authenticator = MockAuthenticator(self.v1_headers, True)
         authentic, status, message = self.mock_authenticator.is_authentic()
         expected = (
-            "This service requires mAuth v2 mcc-authentication header " "but only v1 x-mws-authentication is present"
+            "This service requires mAuth v2 mcc-authentication header but only v1 x-mws-authentication is present"
         )
 
         self.assertFalse(authentic)
@@ -185,8 +185,7 @@ class TestAuthenticator(unittest.TestCase):
             MockAuthenticator(self.v1_headers)._authenticate()
         self.assertEqual(
             str(exc.exception),
-            "Time verification failed. {} "
-            "not within {}s of {}".format(
+            "Time verification failed. {} not within {}s of {}".format(
                 datetime.fromtimestamp(int(EPOCH)), MockAuthenticator.ALLOWED_DRIFT_SECONDS, datetime.now()
             ),
         )
@@ -216,8 +215,7 @@ class TestAuthenticator(unittest.TestCase):
             MockAuthenticator(self.v2_headers)._authenticate()
         self.assertEqual(
             str(exc.exception),
-            "Time verification failed. {} "
-            "not within {}s of {}".format(
+            "Time verification failed. {} not within {}s of {}".format(
                 datetime.fromtimestamp(int(EPOCH)), MockAuthenticator.ALLOWED_DRIFT_SECONDS, datetime.now()
             ),
         )

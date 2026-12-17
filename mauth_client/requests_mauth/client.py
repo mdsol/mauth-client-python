@@ -10,10 +10,7 @@ class MAuth(requests.auth.AuthBase):
     """
 
     def __init__(
-        self,
-        app_uuid=Config.APP_UUID,
-        private_key_data=Config.PRIVATE_KEY,
-        sign_versions=Config.SIGN_VERSIONS
+        self, app_uuid=Config.APP_UUID, private_key_data=Config.PRIVATE_KEY, sign_versions=Config.SIGN_VERSIONS
     ):
         """
         Create a new MAuth Instance

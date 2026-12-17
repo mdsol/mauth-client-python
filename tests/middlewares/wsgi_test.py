@@ -38,37 +38,25 @@ class TestMAuthWSGIMiddlewareInitialization(unittest.TestCase):
         Config.APP_UUID = None
         with self.assertRaises(TypeError) as exc:
             self.app.wsgi_app = MAuthWSGIMiddleware(self.app)
-        self.assertEqual(
-            str(exc.exception),
-            "MAuthWSGIMiddleware requires APP_UUID and PRIVATE_KEY"
-        )
+        self.assertEqual(str(exc.exception), "MAuthWSGIMiddleware requires APP_UUID and PRIVATE_KEY")
 
     def test_app_configuration_missing_key(self):
         Config.PRIVATE_KEY = None
         with self.assertRaises(TypeError) as exc:
             self.app.wsgi_app = MAuthWSGIMiddleware(self.app)
-        self.assertEqual(
-            str(exc.exception),
-            "MAuthWSGIMiddleware requires APP_UUID and PRIVATE_KEY"
-        )
+        self.assertEqual(str(exc.exception), "MAuthWSGIMiddleware requires APP_UUID and PRIVATE_KEY")
 
     def test_app_configuration_missing_url(self):
         Config.MAUTH_URL = None
         with self.assertRaises(TypeError) as exc:
             self.app.wsgi_app = MAuthWSGIMiddleware(self.app)
-        self.assertEqual(
-            str(exc.exception),
-            "MAuthWSGIMiddleware requires MAUTH_URL and MAUTH_API_VERSION"
-        )
+        self.assertEqual(str(exc.exception), "MAuthWSGIMiddleware requires MAUTH_URL and MAUTH_API_VERSION")
 
     def test_app_configuration_missing_version(self):
         Config.MAUTH_API_VERSION = None
         with self.assertRaises(TypeError) as exc:
             self.app.wsgi_app = MAuthWSGIMiddleware(self.app)
-        self.assertEqual(
-            str(exc.exception),
-            "MAuthWSGIMiddleware requires MAUTH_URL and MAUTH_API_VERSION"
-        )
+        self.assertEqual(str(exc.exception), "MAuthWSGIMiddleware requires MAUTH_URL and MAUTH_API_VERSION")
 
 
 class TestMAuthWSGIMiddlewareFunctionality(unittest.TestCase):
@@ -100,15 +88,20 @@ class TestMAuthWSGIMiddlewareFunctionality(unittest.TestCase):
 
         self.assertEqual(response.status_code, 401)
         self.assertEqual(response.headers["Content-Length"], "151")
-        self.assertEqual(response.json, {
-            "errors": {
-                "mauth": [(
-                    "Authentication Failed. No mAuth signature present; "
-                    "X-MWS-Authentication header is blank, "
-                    "MCC-Authentication header is blank."
-                )]
-            }
-        })
+        self.assertEqual(
+            response.json,
+            {
+                "errors": {
+                    "mauth": [
+                        (
+                            "Authentication Failed. No mAuth signature present; "
+                            "X-MWS-Authentication header is blank, "
+                            "MCC-Authentication header is blank."
+                        )
+                    ]
+                }
+            },
+        )
 
     def test_ok_when_calling_open_route(self):
         response = self.client.get("/app_status")
@@ -129,51 +122,57 @@ class TestMAuthWSGIMiddlewareFunctionality(unittest.TestCase):
     def test_adds_values_to_context_v1(self, is_authentic_mock):
         is_authentic_mock.return_value = (True, 200, "")
 
-        headers_v1 = {
-            X_MWS_AUTH: f"{MWS_TOKEN} {self.app_uuid}:blah"
-        }
+        headers_v1 = {X_MWS_AUTH: f"{MWS_TOKEN} {self.app_uuid}:blah"}
 
         @self.app.get("/v1_test")
         def v1_test():
-            return jsonify({
-                "app_uuid": request.environ[ENV_APP_UUID],
-                "authentic": request.environ[ENV_AUTHENTIC],
-                "protocol": request.environ[ENV_PROTOCOL_VERSION],
-            })
+            return jsonify(
+                {
+                    "app_uuid": request.environ[ENV_APP_UUID],
+                    "authentic": request.environ[ENV_AUTHENTIC],
+                    "protocol": request.environ[ENV_PROTOCOL_VERSION],
+                }
+            )
 
         response = self.client.get("/v1_test", headers=headers_v1)
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json, {
-            "app_uuid": self.app_uuid,
-            "authentic": True,
-            "protocol": 1,
-        })
+        self.assertEqual(
+            response.json,
+            {
+                "app_uuid": self.app_uuid,
+                "authentic": True,
+                "protocol": 1,
+            },
+        )
 
     @patch.object(LocalAuthenticator, "is_authentic")
     def test_adds_values_to_context_v2(self, is_authentic_mock):
         is_authentic_mock.return_value = (True, 200, "")
 
-        headers_v2 = {
-            MCC_AUTH: f"{MWSV2_TOKEN} {self.app_uuid}:blah{AUTH_HEADER_DELIMITER}"
-        }
+        headers_v2 = {MCC_AUTH: f"{MWSV2_TOKEN} {self.app_uuid}:blah{AUTH_HEADER_DELIMITER}"}
 
         @self.app.get("/v2_test")
         def v2_test():
-            return jsonify({
-                "app_uuid": request.environ[ENV_APP_UUID],
-                "authentic": request.environ[ENV_AUTHENTIC],
-                "protocol": request.environ[ENV_PROTOCOL_VERSION],
-            })
+            return jsonify(
+                {
+                    "app_uuid": request.environ[ENV_APP_UUID],
+                    "authentic": request.environ[ENV_AUTHENTIC],
+                    "protocol": request.environ[ENV_PROTOCOL_VERSION],
+                }
+            )
 
         response = self.client.get("/v2_test", headers=headers_v2)
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json, {
-            "app_uuid": self.app_uuid,
-            "authentic": True,
-            "protocol": 2,
-        })
+        self.assertEqual(
+            response.json,
+            {
+                "app_uuid": self.app_uuid,
+                "authentic": True,
+                "protocol": 2,
+            },
+        )
 
     @patch.object(LocalAuthenticator, "is_authentic")
     def test_downstream_can_receive_body(self, is_authentic_mock):
